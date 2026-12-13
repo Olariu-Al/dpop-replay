@@ -1,0 +1,27 @@
+{
+  "name": "dpop-replay",
+  "version": "1.0.0",
+  "description": "A stolen 1Claw agent token: the plain bearer one replays from another process, the DPoP-bound one gets 401",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "setup": "tsx --env-file=.env scripts/setup.ts",
+    "steal": "tsx --env-file=.env src/steal.ts",
+    "replay": "tsx src/replay.ts",
+    "test": "tsx --test test/*.test.ts",
+    "smoke": "ONECLAW_SMOKE=1 tsx --env-file=.env --test test/smoke.test.ts",
+    "typecheck": "tsc --noEmit",
+    "demo": "npm run -s steal && npm run -s replay"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@1claw/sdk": "^0.63.6"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.10",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}
